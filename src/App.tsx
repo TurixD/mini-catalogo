@@ -48,9 +48,17 @@ function App() {
     setProductos(nuevosProductos);
   }
 
+  const  cantidad = productosFiltrados.length;
+  const total = productosFiltrados.reduce((acc, producto) => acc + producto.precio, 0);
+
   return (
     <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
       <h1 style={{ marginBottom: "20px" }}>Mini Catalogo</h1>
+
+      {/* Resumen de búsqueda */}
+      <h2 style={{ marginBottom: "20px" }}>
+        Productos encontrados: {cantidad} | Precio total: {total.toLocaleString("es-MX", { style: "currency", currency: "MXN" })}
+      </h2>
 
       {/* Buscador */}
       <input
